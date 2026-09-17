@@ -10,7 +10,7 @@ The full case, with sourced figures and documented attacks, is in the article: [
 
 vetaskill comes in two versions because the surface you run it on changes how safe the review is. They do the same static analysis and apply the same verdict rules. They differ in the environment they run in and the tools they use.
 
-- **[`chat/`](chat/) - the safer default.** For Claude chat in claude.ai. Chat's sandbox is isolated and ephemeral, with no access to your local machine, so an untrusted skill has nothing there to reach while it is read as data. Prefer this version for the scan itself whenever you can, even for skills you intend to run in Claude Code. Upload the full third-party skill folder as an attachment and run vetaskill against it.
+- **[`chat/`](chat/) - the safer default.** For Claude on claude.ai, in a conversation with nothing attached to it: no connected folder, no connectors switched on, and the desktop app closed. A conversation in that state reaches nothing on your machine and nothing in your accounts, so an untrusted skill has nothing to touch while it is read as data. Prefer this version for the scan itself whenever you can, even for skills you intend to run in Claude Code. Upload the full third-party skill folder as an attachment and run vetaskill against it.
 
 - **[`claude-code/`](claude-code/) - disk-side install.** For Claude Code, which reads skills from local folders on your computer and runs with real access to your files. Reviewing an untrusted skill here reads it in the same environment it will run in, and that environment has real access. Use this version when that is what you specifically want, and rely on its static-only discipline to keep the read safe.
 
@@ -18,13 +18,15 @@ Each folder holds its own `SKILL.md` and its own `README.md` with the operator d
 
 ## The safest posture
 
-1. Vet every third-party skill before you use it, and prefer doing it in the chat version (claude.ai, not Cowork or Claude Code).
+1. Vet every third-party skill before you use it, and prefer the claude.ai version, in a conversation with no folders connected and no connectors on.
 2. On a passing verdict, consider rebuilding the third party skill yourself, rather than installing. If the job is simple enough to reproduce, ask Claude to build a clean version from the described behaviour. That removes the supply-chain risk entirely. Re-derive it from what the skill should do, never copy the untrusted file line for line, or you inherit any hidden payload.
 3. The verdict is a recommendation. The decision to install stays a deliberate human step, made per surface.
 
 ## A note on the two storage worlds
 
-Enabling a skill in your chat (claude.ai account) turns it on for chat **and** Cowork, which runs agentically with internet access, and access to your local files. There is no chat-only setting. Claude Code is separate: it reads skills from local disk and does not see skills saved in your chat account. So the two variants here are separate installs, and if you want vetaskill on both surfaces you install each one where it belongs and update both when this repo changes.
+Enabling a skill on your claude.ai account arms it in **every** conversation on that account, and any of those conversations can reach whatever you have attached to it: a folder on your computer, a connector, the built-in browser. Until 16 September 2026 that file access lived in a separate product called Cowork, picked from a switch in the message box. Anthropic merged Cowork into ordinary conversations, so the reach now travels with the account rather than with a mode, and what a given conversation can touch is decided per conversation.
+
+Claude Code is separate: it reads skills from local disk and does not see skills saved on your claude.ai account. So the two variants here are separate installs, and if you want vetaskill on both surfaces you install each one where it belongs and update both when this repo changes.
 
 ## Licence
 
