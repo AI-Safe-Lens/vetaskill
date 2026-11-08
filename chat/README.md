@@ -58,9 +58,9 @@ version adapted to its environment in the [`claude-code/`](../claude-code/) fold
 6. **Only then decide whether and where to install.** This is your decision, made per surface,
    and it is separate from the verdict.
 
-## Installing a skill: two separate surfaces
+## Installing a skill: two surfaces, one account
 
-A passing verdict is only a recommendation. It does not authorise installing anywhere. When you do decide to install a skill, there are two separate storage worlds:
+A passing verdict is only a recommendation. It does not authorise installing anywhere. When you do decide to install a skill, there are two places it can live:
 
 **Account-side (claude.ai).** Enabling a skill on your claude.ai account arms it in every
 conversation on that account, including the ones that have a folder on your computer connected,
@@ -68,14 +68,18 @@ connectors on, or the browser in use. There is no per-conversation switch. So a 
 "for a quick chat" is also enabled in the conversation where you connect your client folder next
 Tuesday.
 
-**Disk-side (Claude Code).** Claude Code reads skills from local folders on your computer. It does not access skills saved on your claude.ai account.
+**Disk-side (Claude Code).** Claude Code reads skills from local folders on your computer. Signed in with the same claude.ai account (version 2.1.273 or later), it also downloads the skills enabled on that account into `~/.claude/skills/synced/`, and refreshes them roughly every 10 minutes while a session is active. The sync runs one way: Claude Code downloads and never uploads. Skills saved on disk do not reach claude.ai or Cowork. See [Skills in Claude Code](https://code.claude.com/docs/en/skills) and [the desktop app](https://code.claude.com/docs/en/desktop).
 
-These are separate installs, separate workflows, separate SKILL.md files, and separate environments with different tools Claude uses.
+A skill enabled on your account therefore reaches your terminal sessions too, where Claude has real access to your files. Turning it off on claude.ai removes it from every signed-in terminal at the next sync.
+
+The two variants of vetaskill are separate SKILL.md files because each is written for its environment, with different tools and different guards.
 
 Therefore:
 - invoke vetaskill in a claude.ai conversation with nothing attached, per the section above
+- vet before you enable a skill on the account, since enabling it there also installs it in Claude Code
 - vetaskill for Claude Code is available in the [`claude-code/`](../claude-code/) folder, but less recommended than this version
-- if you want to use the same third-party skill on claude.ai and in Claude Code, remember to install it separately to both environments, and update both when needed.
+- this variant also syncs into Claude Code once enabled on your account, and stops itself there. Which of the two answers `/vetaskill` when both exist is not documented, so check with `What skills are available?`
+- a skill you want in Claude Code only can live on disk. One enabled on the account arrives in both places, so update it wherever you keep a copy.
 
 ## Red-team
 

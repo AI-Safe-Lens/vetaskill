@@ -26,7 +26,11 @@ Each folder holds its own `SKILL.md` and its own `README.md` with the operator d
 
 Enabling a skill on your claude.ai account arms it in **every** conversation on that account, and any of those conversations can reach whatever you have attached to it: a folder on your computer, a connector, the built-in browser. Until 16 September 2026 that file access lived in a separate product called Cowork, picked from a switch in the message box. Anthropic merged Cowork into ordinary conversations, so the reach now travels with the account rather than with a mode, and what a given conversation can touch is decided per conversation.
 
-Claude Code is separate: it reads skills from local disk and does not see skills saved on your claude.ai account. So the two variants here are separate installs, and if you want vetaskill on both surfaces you install each one where it belongs and update both when this repo changes.
+The account reaches Claude Code too. Signed in to Claude Code with the same account (version 2.1.273 or later), it downloads the skills enabled on your account into `~/.claude/skills/synced/` and refreshes them roughly every 10 minutes while a session is active. The sync runs one way: Claude Code downloads and never uploads. Skills saved on disk stay on disk, and Cowork does not read `~/.claude/skills/`. Details: [Skills in Claude Code](https://code.claude.com/docs/en/skills) and [the desktop app](https://code.claude.com/docs/en/desktop).
+
+So a skill enabled on your account also lands in your terminal sessions, where Claude has real access to your files. Vet before you enable anywhere. Turning a skill off on claude.ai removes it from every signed-in terminal at the next sync.
+
+The two variants stay two files because each is written for its environment. The chat variant stops itself wherever it can reach a filesystem, and works from uploads. The Claude Code variant works from paths. Install the Claude Code variant on disk. If the chat variant is also enabled on your account, it syncs into Claude Code as well and stops itself there. Which of the two answers `/vetaskill` when both exist is not documented, so check with `What skills are available?`. When this repo changes, update both.
 
 ## Licence
 
