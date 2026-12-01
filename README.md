@@ -34,4 +34,4 @@ The two variants stay two files because each is written for its environment. The
 
 ## Licence
 
-MIT. See [`LICENSE`](LICENSE).
+All rights reserved. See [`LICENSE`](LICENSE) for what you may do.

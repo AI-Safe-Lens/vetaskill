@@ -32,4 +32,4 @@ vetaskill was adversarially red-teamed with Anthropic's Fable model.
 
 ## Licence
 
-MIT. See [`LICENSE`](../LICENSE).
+All rights reserved. See [`LICENSE`](../LICENSE) for what you may do.
