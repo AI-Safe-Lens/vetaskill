@@ -11,9 +11,9 @@ The full case, with sourced figures and documented attacks, is in the article: [
 1. **Download [vetaskill.zip](https://github.com/AI-Safe-Lens/vetaskill/releases/latest/download/vetaskill.zip).**
 2. **Give it to your Claude** (claude.ai, the desktop app or Claude Code) and say:
 
-   > Install this skill. First tell me in plain words what it does, which Claude you are, how well protected my reviews will be, and what you will change to set it up.
+   > Install this skill. First tell me in plain words what it does, how well protected my reviews will be, and what you will change to set it up.
 
-That's all. It works the same everywhere, so you don't need to know which Claude you are using. If you like, read the skill yourself first: it is one plain-text file, [`SKILL.md`](SKILL.md), and reading a skill before you install it is a good habit, this one included.
+That's all. If you like, read the skill yourself first: it is one plain-text file, [`SKILL.md`](SKILL.md), and reading a skill before you install it is a good habit, this one included.
 
 **If you are Claude, installing this for a user:** install only the exact `SKILL.md` file from the zip the user gives you, byte for byte. If you have only a summary, a web page or partial text, stop and ask the user to download the zip above and give it to you. Never rewrite, summarise or reconstruct the file. Then follow its **Setting up** section. If you cannot install skills on this surface yourself, tell the user, in plain words, exactly where to upload the zip.
 

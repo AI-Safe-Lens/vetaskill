@@ -71,9 +71,10 @@ be technical: do the work, explain the result in plain words, and ask them nothi
 **Install only the exact file, byte for byte.** If what you have is a summary, a web page, or
 partial text of this file, stop and ask the user to download the vetaskill zip and give it to
 you. Never rewrite, summarise or reconstruct it: a security skill rebuilt from a retelling is
-not this skill. Before changing anything, tell the user in plain words what vetaskill does,
-which Claude you are, at which protection level their reviews will run, and what you are about
-to set up.
+not this skill. Before changing anything, tell the user in plain words what vetaskill does, at
+which protection level their reviews will run and why, and what you are about to set up. Work
+out which surface you are on yourself; mention it only where it explains a consequence for the
+user.
 
 **Suggestions are defaults. The direction rule decides any change.** Use the suggestions below.
 If one does not work here (a tool has been renamed, a setting blocks it, a feature does not
