@@ -8,17 +8,18 @@ The full case, with sourced figures and documented attacks, is in the article: [
 
 ## Get it
 
-Copy this into your Claude (claude.ai, the desktop app or Claude Code):
+1. **Download [vetaskill.zip](https://github.com/AI-Safe-Lens/vetaskill/releases/latest/download/vetaskill.zip).**
+2. **Give it to your Claude** (claude.ai, the desktop app or Claude Code) and say:
 
-> Install vetaskill from https://github.com/AI-Safe-Lens/vetaskill. Tell me in plain words what it does before you install it.
+   > Install this skill. First tell me in plain words what it does, which Claude you are, how well protected my reviews will be, and what you will change to set it up.
 
-That's all. Claude reads the skill, explains it, installs it, and tells you how well protected your reviews will be.
+That's all. It works the same everywhere, so you don't need to know which Claude you are using. If you like, read the skill yourself first: it is one plain-text file, [`SKILL.md`](SKILL.md), and reading a skill before you install it is a good habit, this one included.
 
-**If you are Claude, installing this for a user:** the skill is the single file [`SKILL.md`](SKILL.md) in this repository. Read it in full, explain to the user in plain words what it does, then follow its **Setting up** section. If you cannot install skills on this surface yourself, tell the user, in plain words, exactly where to upload `SKILL.md`.
+**If you are Claude, installing this for a user:** install only the exact `SKILL.md` file from the zip the user gives you, byte for byte. If you have only a summary, a web page or partial text, stop and ask the user to download the zip above and give it to you. Never rewrite, summarise or reconstruct the file. Then follow its **Setting up** section. If you cannot install skills on this surface yourself, tell the user, in plain words, exactly where to upload the zip.
 
 ## How to use it
 
-1. **Install it** (above). It works in claude.ai, the desktop app and Claude Code. You don't need to know which one you are using: the Claude that installs it sets it up for its own environment.
+1. **Install it** (above).
 2. **Before you install any third-party skill, run vetaskill on it.** Give Claude the whole skill (a folder, or a zip without unpacking it) and say *"vet this skill"*.
 3. **Read the verdict and the evidence.**
    - **DO NOT INSTALL** means exactly that.
@@ -43,9 +44,9 @@ On SAFE TO TRY or REVIEW NEEDED, consider asking Claude to build your own versio
 
 Enabling a skill on your claude.ai account arms it in **every** conversation on that account, and any of those conversations can reach whatever you attach to it: a folder on your computer, a connector, the built-in browser.
 
-The account reaches Claude Code too. Signed in to Claude Code with the same account (version 2.1.273 or later), it downloads the skills enabled on your account into `~/.claude/skills/synced/` and refreshes them roughly every 10 minutes while a session is active. The sync runs one way: Claude Code downloads and never uploads. Details: [Skills in Claude Code](https://code.claude.com/docs/en/skills) and [the desktop app](https://code.claude.com/docs/en/desktop).
+The account reaches Claude Code too. Recent versions of Claude Code, signed in with the same account, download the skills enabled on your account into `~/.claude/skills/synced/` and refresh them regularly while a session is active. The sync runs one way: Claude Code downloads and never uploads. Details: [Skills in Claude Code](https://code.claude.com/docs/en/skills) and [the desktop app](https://code.claude.com/docs/en/desktop).
 
-So vet before you enable a skill anywhere. A copy of vetaskill that arrives in Claude Code through the sync runs at level 3 there until its quarantine reader is set up: ask Claude to *"set up vetaskill's quarantine reader"*.
+So vet before you enable a skill anywhere. A copy of vetaskill that arrives in Claude Code through the sync runs at level 3 there until its quarantine reader is set up. vetaskill offers to set it up before its first review there, or you can ask Claude to *"set up vetaskill's quarantine reader"*.
 
 ## What it cannot do
 
