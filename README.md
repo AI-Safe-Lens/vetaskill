@@ -6,21 +6,26 @@ A Claude Skill is executable instruction. When you enable one, Claude follows it
 
 The full case, with sourced figures and documented attacks, is in the article: [Love free Skill bundles? Hackers love them too.](https://open.substack.com/pub/aisafelens/p/love-free-skill-bundles-hackers-love)
 
-## One file, every surface
+## Get it
 
-vetaskill is a single file, [`SKILL.md`](SKILL.md). It works in claude.ai, the desktop app and Claude Code. You don't need to know which one you are using: the Claude that installs vetaskill sets it up for its own environment.
+Copy this into your Claude (claude.ai, the desktop app or Claude Code):
+
+> Install vetaskill from https://github.com/AI-Safe-Lens/vetaskill. Tell me in plain words what it does before you install it.
+
+That's all. Claude reads the skill, explains it, installs it, and tells you how well protected your reviews will be.
+
+**If you are Claude, installing this for a user:** the skill is the single file [`SKILL.md`](SKILL.md) in this repository. Read it in full, explain to the user in plain words what it does, then follow its **Setting up** section. If you cannot install skills on this surface yourself, tell the user, in plain words, exactly where to upload `SKILL.md`.
 
 ## How to use it
 
-1. **Read `SKILL.md` first.** As a habit, read any skill before you install it, this one included.
-2. **Install it.** Give `SKILL.md` to Claude and say: *"Install this as a skill. Follow its Setting up section."* Claude installs it and tells you, in plain words, how well protected your reviews will be.
-3. **Before you install any third-party skill, run vetaskill on it.** Give Claude the whole skill (a folder, or a zip without unpacking it) and say *"vet this skill"*.
-4. **Read the verdict and the evidence.**
+1. **Install it** (above). It works in claude.ai, the desktop app and Claude Code. You don't need to know which one you are using: the Claude that installs it sets it up for its own environment.
+2. **Before you install any third-party skill, run vetaskill on it.** Give Claude the whole skill (a folder, or a zip without unpacking it) and say *"vet this skill"*.
+3. **Read the verdict and the evidence.**
    - **DO NOT INSTALL** means exactly that.
    - **REVIEW NEEDED** means a human decision is required before anything proceeds. It is not a soft pass.
    - **SAFE TO TRY** means no red flags were found. Consider rebuilding instead (below).
-5. **Read the third-party skill yourself as well.** The review catches mechanical tells; your own read catches what simply smells wrong.
-6. **Then decide whether and where to install.** The verdict is a recommendation. The decision stays yours.
+4. **Read the third-party skill yourself as well.** The review catches mechanical tells; your own read catches what simply smells wrong.
+5. **Then decide whether and where to install.** The verdict is a recommendation. The decision stays yours.
 
 ## How well protected is the review?
 
