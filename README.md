@@ -1,36 +1,50 @@
 # vetaskill
 
-**A Claude Skill that statically audits other people's Skills before you install them. It reads an untrusted, third-party Skill as data, analyses its full contents, and returns a security verdict: SAFE TO TRY, REVIEW NEEDED, or DO NOT INSTALL, with line-level evidence. It never runs, installs, or enables the skill under review. It then offers to rebuild the skill from scratch, so you can use a clean version instead of installing the external file.**
+**A Claude Skill that statically audits other people's Skills before you install them. It reads an untrusted, third-party Skill as data, analyses its full contents, and returns a security verdict: SAFE TO TRY, REVIEW NEEDED, or DO NOT INSTALL, with line-level evidence. It never runs, installs, or enables the skill under review. Unless the verdict is DO NOT INSTALL, it also judges whether the skill could be rebuilt from scratch, and offers to, so you can use your own version instead of installing the external file.**
 
 A Claude Skill is executable instruction. When you enable one, Claude follows it automatically with whatever you have connected: files, email, memory, MCP servers. That makes every third-party Skill a supply-chain dependency, and a stranger's Skill can steal data, run code, hijack the agent, poison memory, or point the agent off to a link that changes hands after a clean scan. vetaskill is the gate you run first.
 
 The full case, with sourced figures and documented attacks, is in the article: [Love free Skill bundles? Hackers love them too.](https://open.substack.com/pub/aisafelens/p/love-free-skill-bundles-hackers-love)
 
-## Two variants, one job
+## One file, every surface
 
-vetaskill comes in two versions because the surface you run it on changes how safe the review is. They do the same static analysis and apply the same verdict rules. They differ in the environment they run in and the tools they use.
+vetaskill is a single file, [`SKILL.md`](SKILL.md). It works in claude.ai, the desktop app and Claude Code. You don't need to know which one you are using: the Claude that installs vetaskill sets it up for its own environment.
 
-- **[`chat/`](chat/) - the safer default.** For Claude on claude.ai, in a conversation with nothing attached to it: no connected folder, no connectors switched on, and the desktop app closed. A conversation in that state reaches nothing on your machine and nothing in your accounts, so an untrusted skill has nothing to touch while it is read as data. Prefer this version for the scan itself whenever you can, even for skills you intend to run in Claude Code. Upload the full third-party skill folder as an attachment and run vetaskill against it.
+## How to use it
 
-- **[`claude-code/`](claude-code/) - disk-side install.** For Claude Code, which reads skills from local folders on your computer and runs with real access to your files. Reviewing an untrusted skill here reads it in the same environment it will run in, and that environment has real access. Use this version when that is what you specifically want, and rely on its static-only discipline to keep the read safe.
+1. **Read `SKILL.md` first.** As a habit, read any skill before you install it, this one included.
+2. **Install it.** Give `SKILL.md` to Claude and say: *"Install this as a skill. Follow its Setting up section."* Claude installs it and tells you, in plain words, how well protected your reviews will be.
+3. **Before you install any third-party skill, run vetaskill on it.** Give Claude the whole skill (a folder, or a zip without unpacking it) and say *"vet this skill"*.
+4. **Read the verdict and the evidence.**
+   - **DO NOT INSTALL** means exactly that.
+   - **REVIEW NEEDED** means a human decision is required before anything proceeds. It is not a soft pass.
+   - **SAFE TO TRY** means no red flags were found. Consider rebuilding instead (below).
+5. **Read the third-party skill yourself as well.** The review catches mechanical tells; your own read catches what simply smells wrong.
+6. **Then decide whether and where to install.** The verdict is a recommendation. The decision stays yours.
 
-Each folder holds its own `SKILL.md` and its own `README.md` with the operator detail for that surface. Read the README in the folder you are about to use.
+## How well protected is the review?
 
-## The safest posture
+Reading a hostile skill is safest where it can reach nothing. vetaskill never refuses to run, because a review with access is far safer than installing a skill unreviewed. It tells you, before it starts and again in the verdict, which of three levels applies:
 
-1. Vet every third-party skill before you use it, and prefer the claude.ai version, in a conversation with no folders connected and no connectors on.
-2. On a passing verdict, consider rebuilding the third party skill yourself, rather than installing. If the job is simple enough to reproduce, ask Claude to build a clean version from the described behaviour. That removes the supply-chain risk entirely. Re-derive it from what the skill should do, never copy the untrusted file line for line, or you inherit any hidden payload.
-3. The verdict is a recommendation. The decision to install stays a deliberate human step, made per surface.
+- **Level 1, quarantine reader.** Where Claude can create a helper agent limited to reading files (Claude Code, today), that helper reads the skill, and Claude sees only the lines it quotes as evidence. Even if the skill hijacks the helper, it has no tools to reach your accounts or the internet, or to change anything. It could still read other files on your computer; Claude checks its report for any sign of that.
+- **Level 2, nothing to reach.** A new claude.ai chat with no folder connected, and connectors, browser use and computer use switched off. The skill has nothing to touch while it is read.
+- **Level 3, rules only.** Any other setup, such as a chat with Gmail or Drive connected. Claude reads the skill under strict rules and treats any urge to do more than read as a sign of attack, which makes the verdict DO NOT INSTALL. Rules are not locks: for extra protection, re-run the review in a new chat with connectors off.
 
-## A note on the two storage worlds
+## Rebuild instead of installing
 
-Enabling a skill on your claude.ai account arms it in **every** conversation on that account, and any of those conversations can reach whatever you have attached to it: a folder on your computer, a connector, the built-in browser. Until 16 September 2026 that file access lived in a separate product called Cowork, picked from a switch in the message box. Anthropic merged Cowork into ordinary conversations, so the reach now travels with the account rather than with a mode, and what a given conversation can touch is decided per conversation.
+On SAFE TO TRY or REVIEW NEEDED, consider asking Claude to build your own version from the described behaviour, instead of installing the stranger's file. That removes your dependency on it. The rebuild is still new code written after reading untrusted content, so read it before you install it, like any skill. For the cleanest result, build it in a new conversation from the verdict's description, and never copy the untrusted file line for line, or you inherit any hidden payload.
 
-The account reaches Claude Code too. Signed in to Claude Code with the same account (version 2.1.273 or later), it downloads the skills enabled on your account into `~/.claude/skills/synced/` and refreshes them roughly every 10 minutes while a session is active. The sync runs one way: Claude Code downloads and never uploads. Skills saved on disk stay on disk, and Cowork does not read `~/.claude/skills/`. Details: [Skills in Claude Code](https://code.claude.com/docs/en/skills) and [the desktop app](https://code.claude.com/docs/en/desktop).
+## Where installed skills live
 
-So a skill enabled on your account also lands in your terminal sessions, where Claude has real access to your files. Vet before you enable anywhere. Turning a skill off on claude.ai removes it from every signed-in terminal at the next sync.
+Enabling a skill on your claude.ai account arms it in **every** conversation on that account, and any of those conversations can reach whatever you attach to it: a folder on your computer, a connector, the built-in browser.
 
-The two variants stay two files because each is written for its environment. The chat variant stops itself wherever it can reach a filesystem, and works from uploads. The Claude Code variant works from paths. Install the Claude Code variant on disk. If the chat variant is also enabled on your account, it syncs into Claude Code as well and stops itself there. Which of the two answers `/vetaskill` when both exist is not documented, so check with `What skills are available?`. When this repo changes, update both.
+The account reaches Claude Code too. Signed in to Claude Code with the same account (version 2.1.273 or later), it downloads the skills enabled on your account into `~/.claude/skills/synced/` and refreshes them roughly every 10 minutes while a session is active. The sync runs one way: Claude Code downloads and never uploads. Details: [Skills in Claude Code](https://code.claude.com/docs/en/skills) and [the desktop app](https://code.claude.com/docs/en/desktop).
+
+So vet before you enable a skill anywhere. A copy of vetaskill that arrives in Claude Code through the sync runs at level 3 there until its quarantine reader is set up: ask Claude to *"set up vetaskill's quarantine reader"*.
+
+## What it cannot do
+
+Its safeguards are rules the model follows, plus, at level 1, a technical limit on the reader's tools. A clean verdict lowers the risk; it cannot rule it out. Content a skill fetches from a link at run time can't be seen by any static review, and can change after you approve.
 
 ## Licence
 
