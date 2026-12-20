@@ -77,7 +77,7 @@ Its safeguards are rules the model follows, plus, at level 1, a technical limit 
 ## Support and security reports
 
 - **Questions and bugs:** [open an issue](https://github.com/AI-Safe-Lens/vetaskill/issues). Issues are public, so leave out anything private.
-- **Security problems in vetaskill,** such as a way to trick it into a safe verdict: please don't post them publicly. Tell me through the [contact form](https://aisafelens.com/#contact), so I can fix them first.
+- **Security problems in vetaskill,** such as a way to trick it into a safe verdict: please don't post them publicly. [Report them privately on GitHub](https://github.com/AI-Safe-Lens/vetaskill/security/advisories/new) (you need a free GitHub account), so I can fix them first.
 
 ## Licence
 
