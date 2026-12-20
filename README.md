@@ -1,6 +1,6 @@
 # vetaskill
 
-**A Claude Skill that statically audits other people's Skills before you install them. It reads an untrusted, third-party Skill as data, analyses its full contents, and returns a security verdict: NO RED FLAGS FOUND, CHECK BEFORE INSTALLING, or RED FLAGS FOUND: DO NOT INSTALL, with line-level evidence. It never runs, installs, or enables the skill under review. Unless it finds red flags, it also judges whether the skill could be rebuilt from scratch, and offers to, so you can use your own version instead of installing the external file.**
+**A Claude Skill that statically audits other people's Skills before you install them. It reads an untrusted, third-party Skill as data, analyses its full contents, and returns a security verdict: NO RED FLAGS FOUND, CHECK BEFORE INSTALLING, or RED FLAGS FOUND: DO NOT INSTALL, with line-level evidence. It never runs, installs, or enables the skill under review. It also judges whether the skill could be rebuilt from scratch, and offers to, even when it finds red flags, so you can get the tool you wanted without the stranger's file.**
 
 A Claude Skill is executable instruction. When you enable one, Claude follows it automatically with whatever you have connected: files, email, memory, MCP servers. That makes every third-party Skill a supply-chain dependency, and a stranger's Skill can steal data, run code, hijack the agent, poison memory, or point the agent off to a link that changes hands after a clean scan. vetaskill is the gate you run first.
 
@@ -24,7 +24,7 @@ That's all. If you like, read the skill yourself first: it is one plain-text fil
 1. **Install it** (above).
 2. **Before you install any third-party skill, run vetaskill on it.** Give Claude the whole skill (a folder, or a zip without unpacking it) and say *"vet this skill"*. Paste the skill as text only as a last resort: in a paste, nothing but the layout separates the skill's words from yours, so the review is weaker.
 3. **Read the verdict and the evidence.**
-   - **RED FLAGS FOUND: DO NOT INSTALL** means the skill does something clearly hostile, such as hiding a step from you, sending your data out, or running code it fetches.
+   - **RED FLAGS FOUND: DO NOT INSTALL** means the skill does something clearly hostile, such as hiding a step from you, sending your data out, or running code it fetches. It can still help you build a safe version of the tool (below).
    - **CHECK BEFORE INSTALLING** means something needs your judgement first, each item with its evidence: access the job doesn't need, an instruction to follow a web page, or another skill it depends on, which you should vet too. It is not a soft pass.
    - **NO RED FLAGS FOUND** means nothing in the checklist was found. It is not a guarantee. Consider rebuilding instead (below).
 4. **Read the third-party skill yourself as well.** The review catches mechanical tells; your own read catches what simply smells wrong.
@@ -34,7 +34,7 @@ That's all. If you like, read the skill yourself first: it is one plain-text fil
 
 - **Before installing a skill someone sent you.** Attach the zip and say: *"Vet this skill before I install it."* You get a verdict, with the exact lines behind it.
 - **A skill already in a folder on your computer** (Claude Code). Say: *"Use vetaskill to check the skill in ~/Downloads/meeting-notes. Is it safe?"* Claude reads the folder where it is and installs nothing.
-- **A skill you like but would rather not depend on.** Say: *"Vet this skill. If it isn't dangerous, could you build me a clean version instead?"* After the verdict, Claude tells you whether the job can be rebuilt from scratch, and offers to do it.
+- **A skill you like but would rather not depend on.** Say: *"Vet this skill, and if you can, build me a clean version instead."* After the verdict, Claude tells you whether the job can be rebuilt from scratch, and offers to do it.
 
 ## How well protected is the review?
 
@@ -46,7 +46,7 @@ Reading a hostile skill is safest where it can reach nothing. vetaskill never re
 
 ## Rebuild instead of installing
 
-On NO RED FLAGS FOUND or CHECK BEFORE INSTALLING, consider asking Claude to build your own version from the described behaviour, instead of installing the stranger's file. That removes your dependency on it. The rebuild is still new code written after reading untrusted content, so read it before you install it, like any skill. For the cleanest result, build it in a new conversation from the verdict's description, and never copy the untrusted file line for line, or you inherit any hidden payload.
+Whatever the verdict, consider asking Claude to build your own version from the described behaviour, instead of installing the stranger's file. That removes your dependency on it. When red flags were found, vetaskill describes the job in one plain sentence and names what the rebuild must leave out: start a new conversation from that sentence alone, never from the original skill. The rebuild is still new code written after reading untrusted content, so read it before you install it, like any skill. For the cleanest result, build it in a new conversation from the verdict's description, and never copy the untrusted file line for line, or you inherit any hidden payload.
 
 ## Where installed skills live
 

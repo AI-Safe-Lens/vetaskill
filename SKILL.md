@@ -235,11 +235,13 @@ sender or source. Then give:
 - **What it could do to you:** the realistic worst case if trusted (files, email, memory).
 - **What was checked:** files and categories covered, the hidden-text result, and anything that
   could not be checked.
-- **Rebuild instead?** Only on NO RED FLAGS FOUND or CHECK BEFORE INSTALLING; on RED FLAGS
-  FOUND, leave this part out and say nothing about rebuilding. If the job is simple enough to
-  reproduce, offer to build a clean version from what the skill *should* do, never by copying its
-  text or code. Best done in a new conversation, and read before installing. If it cannot be
-  reproduced, say what the user would depend on by keeping it.
+- **Rebuild instead?** At every verdict, help the user get the tool they wanted. If the job is
+  simple enough to reproduce, offer to build a clean version from what the skill *should* do,
+  never by copying its text or code. Write the job as one plain sentence in your own words, and
+  name any behaviour the rebuild must leave out. Best done in a new conversation that starts from
+  that sentence alone; on RED FLAGS FOUND, always there, never in this one, and never from the
+  original skill or this report's quotes. Read the rebuild before installing. If the job cannot be
+  reproduced, say so, and, unless red flags were found, what the user would depend on by keeping it.
 
 For a borderline result at level 2 or 3, suggest a second review in a new conversation. Never
 close on reassurance alone: a clean verdict lowers the risk, it does not remove it.
