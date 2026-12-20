@@ -61,7 +61,7 @@ So vet before you enable a skill anywhere. A copy of vetaskill that arrives in C
 - **It reads** the files of the skill you ask it to review. Give it a single file and it reviews only that file.
 - **It writes** a temporary folder when it unpacks a zip or sets a single file apart for review. The read-only helper is one small file. The plugin version brings it along ([`agents/vetaskill-reader.md`](agents/vetaskill-reader.md)). With the zip version in Claude Code, setup adds it as `~/.claude/agents/vetaskill-reader.md`; if setup has not run, vetaskill asks before adding it.
 - **It sends nothing anywhere itself** and opens no links. The skill you review becomes part of your Claude conversation, so Anthropic processes it like anything else you give Claude.
-- **It changes none of your saved settings or permissions.** In Claude Code, searching and listing files and creating a temporary folder can run without asking you. Unpacking or copying follows your normal settings.
+- **It changes none of your saved settings or permissions.** In Claude Code, searching and listing files and creating a temporary folder can often run without asking you, though it may still ask before looking inside that folder. Unpacking or copying follows your normal settings.
 
 ## What it cannot do
 
