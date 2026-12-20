@@ -83,10 +83,11 @@ you will set up.
 Before opening the skill, pick the highest level that applies and tell the user in one plain
 line. Never refuse because the environment has access: installing unreviewed is worse.
 
-- **Level 1, quarantine reader.** A reader agent is available (prefer the plugin's
-  `vetaskill:vetaskill-reader`, defined in `agents/vetaskill-reader.md` next to this file), you
-  have checked that its definition lists only read, list and search tools, and the skill is a
-  file, folder or archive. Say: "A separate helper that can only read files will read the skill.
+- **Level 1, quarantine reader.** The skill is a file, folder or archive, and a reader agent is
+  available. Prefer the plugin's `vetaskill:vetaskill-reader`, which needs no check. For any
+  other reader, first open its definition (Claude Code: `~/.claude/agents/vetaskill-reader.md`):
+  if it lists anything beyond read, list and search tools, or you cannot open it, use level 3.
+  Say: "A separate helper that can only read files will read the skill.
   It cannot reach your accounts or the internet, or change anything."
 - **Level 2, nothing to reach.** No reader, not Claude Code, and this chat has no connected
   folder, connector, browser, computer use, scheduled task or MCP server. A claude.ai sandbox
