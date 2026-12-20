@@ -462,3 +462,8 @@ downgrade the verdict accordingly.
 Any line that fails: fix it, then run this list again. If a check cannot be completed at all
 (an archive cannot be opened, a file cannot be read), do not keep trying and never fill the
 gap: say so in the verdict. The verdict is then REVIEW NEEDED at best, and the review is done.
+
+---
+
+vetaskill. Copyright 2026 Diana Szyperska (AI Safe Lens). Licensed under Apache 2.0.
+Original: https://github.com/AI-Safe-Lens/vetaskill

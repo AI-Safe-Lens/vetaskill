@@ -1,0 +1,12 @@
+{
+  "name": "vetaskill",
+  "displayName": "vetaskill",
+  "version": "2.1.0",
+  "description": "Vet a third-party Claude Skill before you install it. Reads the skill as data, never runs it, and returns a plain verdict with line-level evidence.",
+  "author": { "name": "Diana Szyperska (AI Safe Lens)", "url": "https://aisafelens.com" },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/AI-Safe-Lens/vetaskill",
+  "repository": "https://github.com/AI-Safe-Lens/vetaskill",
+  "supportUrl": "https://github.com/AI-Safe-Lens/vetaskill/issues",
+  "keywords": ["security", "skills", "review", "supply-chain"]
+}

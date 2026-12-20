@@ -6,6 +6,8 @@ A Claude Skill is executable instruction. When you enable one, Claude follows it
 
 The full case, with sourced figures and documented attacks, is in the article: [Love free Skill bundles? Hackers love them too.](https://open.substack.com/pub/aisafelens/p/love-free-skill-bundles-hackers-love)
 
+**About the attack patterns in this repo:** `SKILL.md` describes hostile instructions, hidden text and data theft so that Claude can recognise them in other people's skills. They are detection examples. vetaskill does none of these things itself.
+
 ## Get it
 
 1. **Download [vetaskill.zip](https://github.com/AI-Safe-Lens/vetaskill/releases/latest/download/vetaskill.zip).**
@@ -48,10 +50,19 @@ The account reaches Claude Code too. Recent versions of Claude Code, signed in w
 
 So vet before you enable a skill anywhere. A copy of vetaskill that arrives in Claude Code through the sync runs at level 3 there until its quarantine reader is set up. vetaskill offers to set it up before its first review there, or you can ask Claude to *"set up vetaskill's quarantine reader"*.
 
+## What it touches on your computer
+
+- **It reads** the files of the skill you ask it to review.
+- **It writes** a temporary folder when it unpacks a zip. In Claude Code, setup also adds one small file, `~/.claude/agents/vetaskill-reader.md`, which defines the read-only helper. If setup has not run, vetaskill asks before adding it.
+- **It sends nothing anywhere itself** and opens no links. The skill you review becomes part of your Claude conversation, so Anthropic processes it like anything else you give Claude.
+- **It changes no settings or permissions.**
+
 ## What it cannot do
 
 Its safeguards are rules the model follows, plus, at level 1, a technical limit on the reader's tools. A clean verdict lowers the risk; it cannot rule it out. Content a skill fetches from a link at run time can't be seen by any static review, and can change after you approve.
 
 ## Licence
 
-All rights reserved. See [`LICENSE`](LICENSE) for what you may do.
+[Apache 2.0](LICENSE). You may use, change and share vetaskill. If you pass on a copy or a changed version, keep the copyright and [`NOTICE`](NOTICE) credits, include the licence, and say which files you changed.
+
+Copyright 2026 Diana Szyperska ([AI Safe Lens](https://aisafelens.com)).
