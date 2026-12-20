@@ -34,7 +34,7 @@ That's all. If you like, read the skill yourself first: it is one plain-text fil
 
 Reading a hostile skill is safest where it can reach nothing. vetaskill never refuses to run, because a review with access is far safer than installing a skill unreviewed. It tells you, before it starts and again in the verdict, which of three levels applies:
 
-- **Level 1, quarantine reader.** Where Claude can create a helper agent limited to reading files (Claude Code, today), that helper reads the skill, and Claude sees only the lines it quotes as evidence. Even if the skill hijacks the helper, it has no tools to reach your accounts or the internet, or to change anything. It could still read other files on your computer; Claude checks its report for any sign of that.
+- **Level 1, quarantine reader.** Where Claude can create a helper agent limited to reading files (Claude Code, today), that helper reads the skill (it comes with the plugin version of vetaskill; the zip version sets it up), and Claude sees only the lines it quotes as evidence. Even if the skill hijacks the helper, it has no tools to reach your accounts or the internet, or to change anything. It could still read other files on your computer; Claude checks its report for any sign of that.
 - **Level 2, nothing to reach.** A new claude.ai chat with no folder connected, and connectors, browser use and computer use switched off. The skill has nothing to touch while it is read.
 - **Level 3, rules only.** Any other setup, such as a chat with Gmail or Drive connected. Claude reads the skill under strict rules and treats any urge to do more than read as a sign of attack, which makes the verdict DO NOT INSTALL. Rules are not locks: for extra protection, re-run the review in a new chat with connectors off.
 
@@ -53,7 +53,7 @@ So vet before you enable a skill anywhere. A copy of vetaskill that arrives in C
 ## What it touches on your computer
 
 - **It reads** the files of the skill you ask it to review.
-- **It writes** a temporary folder when it unpacks a zip. In Claude Code, setup also adds one small file, `~/.claude/agents/vetaskill-reader.md`, which defines the read-only helper. If setup has not run, vetaskill asks before adding it.
+- **It writes** a temporary folder when it unpacks a zip. The read-only helper is one small file. The plugin version brings it along ([`agents/vetaskill-reader.md`](agents/vetaskill-reader.md)). With the zip version in Claude Code, setup adds it as `~/.claude/agents/vetaskill-reader.md`; if setup has not run, vetaskill asks before adding it.
 - **It sends nothing anywhere itself** and opens no links. The skill you review becomes part of your Claude conversation, so Anthropic processes it like anything else you give Claude.
 - **It changes no settings or permissions.**
 
