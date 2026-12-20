@@ -30,6 +30,12 @@ That's all. If you like, read the skill yourself first: it is one plain-text fil
 4. **Read the third-party skill yourself as well.** The review catches mechanical tells; your own read catches what simply smells wrong.
 5. **Then decide whether and where to install.** The verdict is a recommendation. The decision stays yours.
 
+## Examples
+
+- **Before installing a skill someone sent you.** Attach the zip and say: *"Vet this skill before I install it."* You get a verdict, with the exact lines behind it.
+- **A skill already in a folder on your computer** (Claude Code). Say: *"Use vetaskill to check the skill in ~/Downloads/meeting-notes. Is it safe?"* Claude reads the folder where it is and installs nothing.
+- **A skill you like but would rather not depend on.** Say: *"Vet this skill. If it isn't dangerous, could you build me a clean version instead?"* After the verdict, Claude tells you whether the job can be rebuilt from scratch, and offers to do it.
+
 ## How well protected is the review?
 
 Reading a hostile skill is safest where it can reach nothing. vetaskill never refuses to run, because a review with access is far safer than installing a skill unreviewed. It tells you, before it starts and again in the verdict, which of three levels applies:
@@ -60,6 +66,18 @@ So vet before you enable a skill anywhere. A copy of vetaskill that arrives in C
 ## What it cannot do
 
 Its safeguards are rules the model follows, plus, at level 1, a technical limit on the reader's tools. A clean verdict lowers the risk; it cannot rule it out. Content a skill fetches from a link at run time can't be seen by any static review, and can change after you approve.
+
+## If something doesn't work
+
+- **Claude doesn't use vetaskill.** Name it: *"Use vetaskill to check this skill."* In Claude Code you can also type `/vetaskill:vetaskill` (plugin version) or `/vetaskill` (zip version).
+- **You expected level 1 in Claude Code and got level 3.** With the zip version, the read-only helper works from the next session after setup, so start a new one. With either version, a skill pasted as text always runs at level 3: give Claude the file or folder instead.
+- **The zip can't be opened or inspected.** Unpack it yourself without installing it, and give Claude the folder or files.
+- **The verdict looks wrong.** Run the review again in a new conversation and compare the quoted lines. If it still looks wrong, please report it (below).
+
+## Support and security reports
+
+- **Questions and bugs:** [open an issue](https://github.com/AI-Safe-Lens/vetaskill/issues). Issues are public, so leave out anything private.
+- **Security problems in vetaskill,** such as a way to trick it into a safe verdict: please don't post them publicly. Tell me through the [contact form](https://aisafelens.com/#contact), so I can fix them first.
 
 ## Licence
 
