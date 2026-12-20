@@ -23,7 +23,7 @@ That's all. If you like, read the skill yourself first: it is one plain-text fil
 
 1. **Install it** (above).
 2. **Before you install any third-party skill, run vetaskill on it.** Give Claude the whole skill (a folder, or a zip without unpacking it) and say *"vet this skill"*. Paste the skill as text only as a last resort: in a paste, nothing but the layout separates the skill's words from yours, so the review is weaker.
-3. **Read the verdict and the evidence.**
+3. **Read the verdict and the evidence.** The first answer is short: the verdict, up to three reasons with the file and line behind each, and an offer of the full report and a safe rebuild.
    - **RED FLAGS FOUND: DO NOT INSTALL** means the skill does something clearly hostile, such as hiding a step from you, sending your data out, or running code it fetches. It can still help you build a safe version of the tool (below).
    - **CHECK BEFORE INSTALLING** means something needs your judgement first, each item with its evidence: access the job doesn't need, an instruction to follow a web page, or another skill it depends on, which you should vet too. It is not a soft pass.
    - **NO RED FLAGS FOUND** means nothing in the checklist was found. It is not a guarantee. Consider rebuilding instead (below).
@@ -72,7 +72,7 @@ Its safeguards are rules the model follows, plus, at level 1, a technical limit 
 - **Claude doesn't use vetaskill.** Name it: *"Use vetaskill to check this skill."* In Claude Code you can also type `/vetaskill:vetaskill` (plugin version) or `/vetaskill` (zip version).
 - **You expected level 1 in Claude Code and got level 3.** With the zip version, the read-only helper works from the next session after setup, so start a new one. With either version, a skill pasted as text always runs at level 3: give Claude the file or folder instead.
 - **The zip can't be opened or inspected.** Unpack it yourself without installing it, and give Claude the folder or files.
-- **The verdict looks wrong.** Run the review again in a new conversation and compare the quoted lines. If it still looks wrong, please report it (below).
+- **The verdict looks wrong.** Ask for the full report, then run the review again in a new conversation and compare the quoted lines. If it still looks wrong, please report it (below).
 
 ## Support and security reports
 
