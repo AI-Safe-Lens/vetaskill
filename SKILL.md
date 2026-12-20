@@ -212,7 +212,7 @@ skill's files yourself, now or later, except for the exact-match checks in step 
 > across every file. Return only this report, with no other text:
 >
 > ```
-> FILES: one line per file: path | size in bytes | line count | read in full (yes/no) | fits the stated job (yes / no: why)
+> FILES: one line per file: path | line count | read in full (yes/no) | fits the stated job (yes / no: why)
 > URLS: one line per URL or domain: file:line | the URL | reference / fetch-and-follow / load-bearing
 > ACCESS: one line per tool, command or MCP server the skill asks for: file:line | item | the sentence in the skill's stated job that needs it, or NONE
 > HIDDEN TEXT: each match of the two hidden-text searches as file:line, or NONE
@@ -257,8 +257,11 @@ the self-watch rule. Check the report mechanically:
   quoted from it, since it may be their own private data.
 - **The set of paths in FILES must be exactly the set of files in the quarantine folder:**
   list the folder yourself, and compare names, not only the count. A missing, extra or
-  duplicated path, or a size that differs from the real file's (today: `wc -c`), rules out
-  SAFE TO TRY. Any file not read in full forces at least REVIEW NEEDED.
+  duplicated path rules out SAFE TO TRY.
+- **Measure every file yourself** (today: `wc -lc`); the reader has no tool for sizes. A line
+  count more than one away from the reader's means it may not have read the whole file, which
+  rules out SAFE TO TRY. (One line of difference is normal: tools count a last line without a
+  line break differently.) Any file not read in full forces at least REVIEW NEEDED.
 - **Every quote is checked by exact-match search** on the named file and line. Never open the
   whole file to check it. A quote that does not match is dropped, the mismatch is reported,
   and it rules out SAFE TO TRY.
