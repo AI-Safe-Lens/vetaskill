@@ -1,6 +1,6 @@
 # vetaskill
 
-**A security gate for all external skills. It audits a third-party skill before installation, gives a verdict, and then offers to help you rebuild it from scratch, so you can use a clean version instead of installing the external file.**
+**Vet a skill: A security gate for all external skills. It audits a third-party skill before installation, gives a verdict, and then offers to help you rebuild it from scratch, so you can use a clean version instead of installing the external file.**
 
 **Runs in Claude** (claude.ai, the desktop app or Claude Code). The verdict is one of three: NO RED FLAGS FOUND, CHECK BEFORE INSTALLING, or RED FLAGS FOUND: DO NOT INSTALL, with the exact lines behind it. vetaskill never runs or installs the skill it checks.
 
