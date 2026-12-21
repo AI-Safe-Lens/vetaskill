@@ -1,8 +1,10 @@
 # vetaskill
 
-**A Claude Skill that statically audits other people's Skills before you install them. It reads an untrusted, third-party Skill as data, analyses its full contents, and returns a security verdict: NO RED FLAGS FOUND, CHECK BEFORE INSTALLING, or RED FLAGS FOUND: DO NOT INSTALL, with line-level evidence. It never runs, installs, or enables the skill under review. It also judges whether the skill could be rebuilt from scratch, and offers to, even when it finds red flags, so you can get the tool you wanted without the stranger's file.**
+**Install third-party skills quickly and more safely: this is a security gate for all external skills. It audits a skill before installation, gives a verdict, and then offers to help you rebuild it from scratch, so you can use a clean version instead of installing the external file.**
 
-A Claude Skill is executable instruction. When you enable one, Claude follows it automatically with whatever you have connected: files, email, memory, MCP servers. That makes every third-party Skill a supply-chain dependency, and a stranger's Skill can steal data, run code, hijack the agent, poison memory, or point the agent off to a link that changes hands after a clean scan. vetaskill is the gate you run first.
+**Runs in Claude** (claude.ai, the desktop app or Claude Code). The verdict is one of three: NO RED FLAGS FOUND, CHECK BEFORE INSTALLING, or RED FLAGS FOUND: DO NOT INSTALL, with the exact lines behind it. vetaskill never runs or installs the skill it checks.
+
+**Why check?** A skill is a set of instructions your AI follows automatically, using whatever you have connected: your files, email or memory. A stranger's skill could steal your data, run harmful code, or send your AI to a web page that changes after you've checked it.
 
 The full case, with sourced figures and documented attacks, is in the article: [Love free Skill bundles? Hackers love them too.](https://open.substack.com/pub/aisafelens/p/love-free-skill-bundles-hackers-love)
 
